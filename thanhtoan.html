@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanh toán - Cocoon Vietnam</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #fffdf8;
+        font-family: "Inter", sans-serif;
+        color: #2b2b2b;
+      }
+      h4 {
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+      .section-box {
+        background: #fff8e8;
+        border-radius: 10px;
+        padding: 25px;
+        margin-bottom: 25px;
+      }
+      label {
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      input,
+      select {
+        border-radius: 8px !important;
+      }
+      .summary-box {
+        background: #fffaf0;
+        border: 1px solid #f0e0c5;
+        border-radius: 10px;
+        padding: 20px;
+      }
+      .summary-box h5 {
+        font-weight: 700;
+      }
+      .btn-order {
+        background-color: #1c1c1c;
+        color: #fff;
+        font-weight: 700;
+        border-radius: 8px;
+        padding: 12px 24px;
+      }
+      .btn-order:hover {
+        background-color: #8b6d3b;
+      }
+      .total-row {
+        border-top: 1px solid #ddd;
+        padding-top: 10px;
+      }
+      .cart-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #f1e6cc;
+        padding: 8px 0;
+      }
+      .cart-item img {
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
+        border-radius: 6px;
+        margin-right: 10px;
+        background: #fffdf6;
+      }
+      .cart-item .name {
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .cart-item .price {
+        color: #8b6d3b;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container my-5">
+      <h2 class="fw-bold mb-4">Thanh toán đơn hàng</h2>
+      <div class="row">
+        <!-- Thông tin khách hàng -->
+        <div class="col-lg-8">
+          <!-- Thông tin liên hệ -->
+          <div class="section-box">
+            <h4>Thông tin liên hệ của bạn</h4>
+            <div class="mb-3">
+              <label>Địa chỉ email</label>
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Nhập địa chỉ email"
+              />
+              <div class="form-text text-danger">
+                Vui lòng nhập email hợp lệ!
+              </div>
+            </div>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" id="promoCheck" />
+              <label class="form-check-label" for="promoCheck">
+                Đăng ký nhận các thông tin khuyến mãi đầu tiên từ Cocoon
+              </label>
+            </div>
+          </div>
+
+          <!-- Địa chỉ giao hàng -->
+          <div class="section-box">
+            <h4>Địa chỉ giao hàng</h4>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label>Họ và tên</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Họ và Tên"
+                />
+              </div>
+              <div class="col-md-6">
+                <label>Số điện thoại</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  placeholder="Nhập số điện thoại"
+                />
+                <div class="form-text text-danger">
+                  Vui lòng nhập số điện thoại hợp lệ!
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label>Tỉnh/Thành phố</label>
+                <select class="form-select">
+                  <option selected>Chọn Tỉnh/Thành phố</option>
+                  <option>TP. Hồ Chí Minh</option>
+                  <option>Hà Nội</option>
+                  <option>Đà Nẵng</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label>Quận/Huyện</label>
+                <select class="form-select">
+                  <option selected>Chọn Quận/Huyện</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label>Phường/Xã</label>
+                <select class="form-select">
+                  <option selected>Chọn Phường/Xã</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label>Số nhà, đường, khu vực</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Nhập địa chỉ cụ thể"
+                />
+              </div>
+            </div>
+
+            <div class="form-check mt-3">
+              <input class="form-check-input" type="checkbox" id="saveInfo" />
+              <label class="form-check-label" for="saveInfo">
+                Lưu thông tin cho lần thanh toán tiếp theo
+              </label>
+            </div>
+          </div>
+
+          <!-- Phương thức vận chuyển -->
+          <div class="section-box">
+            <h4>Phương thức vận chuyển</h4>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="ship"
+                id="ship1"
+                checked
+              />
+              <label class="form-check-label" for="ship1">
+                Giao hàng tiêu chuẩn (2-3 ngày)
+              </label>
+            </div>
+          </div>
+
+          <!-- Phương thức thanh toán -->
+          <div class="section-box">
+            <h4>Phương thức thanh toán</h4>
+            <div class="form-check mb-2">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="pay"
+                id="cod"
+                checked
+              />
+              <label class="form-check-label" for="cod"
+                >Thanh toán khi giao hàng (COD)</label
+              >
+            </div>
+            <div class="form-check mb-2">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="pay"
+                id="momo"
+              />
+              <label class="form-check-label" for="momo"
+                >Thanh toán bằng Ví MoMo</label
+              >
+            </div>
+            <div class="form-check mb-2">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="pay"
+                id="visa"
+              />
+              <label class="form-check-label" for="visa"
+                >Thanh toán bằng thẻ ATM/VISA/MASTER</label
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Tóm tắt đơn hàng -->
+        <div class="col-lg-4">
+          <div class="summary-box">
+            <h5 class="mb-3">Chi tiết đơn hàng</h5>
+
+            <!-- Danh sách sản phẩm -->
+            <div id="order-items"></div>
+
+            <div class="d-flex justify-content-between mt-3">
+              <span>Tạm tính</span><span class="cart-total">0 đ</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Giảm giá</span><span>0 đ</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Phí vận chuyển</span><span>0 đ</span>
+            </div>
+
+            <p class="small mt-3 text-muted">
+              * Khi nhấn nút <b>Đặt hàng</b> nghĩa là bạn đã đọc và đồng ý với
+              các điều khoản, chính sách bán hàng và bảo mật của chúng tôi.
+            </p>
+
+            <div
+              class="total-row d-flex justify-content-between align-items-center mt-3"
+            >
+              <h5 class="fw-bold">Tổng cộng</h5>
+              <h5 class="fw-bold text-danger cart-total">0 đ</h5>
+            </div>
+
+            <button class="btn btn-order w-100 mt-3" id="btnDatHang">
+              ĐẶT HÀNG
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script lấy tổng tiền và hiển thị sản phẩm -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const orderContainer = document.getElementById("order-items");
+        let total = 0;
+
+        if (cart.length === 0) {
+          orderContainer.innerHTML =
+            '<p class="text-muted text-center">Không có sản phẩm nào trong đơn hàng.</p>';
+        } else {
+          cart.forEach((item) => {
+            const subtotal = item.price * item.quantity;
+            total += subtotal;
+
+            orderContainer.innerHTML += `
+            <div class="cart-item">
+              <div class="d-flex align-items-center">
+                <img src="${item.image}" alt="${item.name}">
+                <div>
+                  <div class="name">${item.name}</div>
+                  <div class="text-muted small">Số lượng: ${item.quantity}</div>
+                </div>
+              </div>
+              <div class="price">${subtotal.toLocaleString("vi-VN")} đ</div>
+            </div>`;
+          });
+        }
+
+        // Hiển thị tổng tiền
+        document.querySelectorAll(".cart-total").forEach((el) => {
+          el.textContent = total.toLocaleString("vi-VN") + " đ";
+        });
+
+        // Xử lý đặt hàng
+        document.getElementById("btnDatHang").addEventListener("click", () => {
+          alert("🎉 Đặt hàng thành công! Cảm ơn bạn đã mua sắm tại Cocoon.");
+          localStorage.removeItem("cart");
+          window.location.href = "index.html";
+        });
+      });
+    </script>
+  </body>
+</html>

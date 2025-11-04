@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Khuyến mãi</title>
+
+    <!-- 🧩 Bootstrap & Font -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      h2 {
+        font-family: "Playfair Display", serif;
+      }
+      .modal.fade .modal-dialog {
+        transform: translateY(-20px);
+        transition: all 0.3s ease;
+      }
+      .modal.show .modal-dialog {
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body class="page-fade-in">
+    <header>
+      <!-- 🔹 THANH THÔNG BÁO TRÊN CÙNG -->
+      <nav class="bg-dark text-center fixed-top">
+        <div
+          class="d-flex justify-content-center align-items-center"
+          style="height: 40px"
+        >
+          <a href="#" class="text-white text-decoration-none">
+            Tận hưởng giao hàng miễn phí toàn quốc với hoá đơn từ 99.000 đ
+          </a>
+        </div>
+      </nav>
+
+      <!-- 🔹 THANH MENU CHÍNH -->
+      <nav
+        class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm backdrop-blur"
+        style="top: 40px"
+      >
+        <div
+          class="container d-flex justify-content-between align-items-center py-2"
+        >
+          <!-- BÊN TRÁI -->
+          <div class="d-flex align-items-center">
+            <a
+              class="navbar-brand d-flex align-items-center fw-bold me-3"
+              href="index.html"
+            >
+              <img
+                src="img/logo.f502f17.svg"
+                alt="Logo"
+                height="60"
+                width="160"
+                class="me-2"
+              />
+            </a>
+
+            <ul class="navbar-nav d-flex flex-row">
+              <li class="nav-item me-3">
+                <!-- 🔍 NÚT KÍNH LÚP -->
+                <a
+                  class="nav-link fw-semibold d-flex align-items-center"
+                  href="#"
+                  data-bs-toggle="modal"
+                  data-bs-target="#productModal"
+                >
+                  Sản phẩm
+                </a>
+              </li>
+
+              <li class="nav-item me-3">
+                <a class="nav-link fw-semibold" href="khuyemai.html"
+                  >Khuyến mãi</a
+                >
+              </li>
+              <li class="nav-item me-3">
+                <a class="nav-link fw-semibold" href="bai-viet.html"
+                  >Bài Viết</a
+                >
+              </li>
+              <li class="nav-item me-3">
+                <a class="nav-link fw-semibold" href="quakhuyenmai.html"
+                  >Khách hàng mới</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link fw-semibold" href="cauchuyenthuonghieu.html"
+                  >Câu chuyện thương hiệu</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- BÊN PHẢI -->
+
+          <div class="d-flex align-items-center">
+            <ul class="navbar-nav d-flex flex-row">
+              <!-- Khi chưa đăng nhập -->
+              <li id="nav-login" class="nav-item me-3">
+                <a
+                  class="nav-link fw-semibold"
+                  href="#"
+                  data-bs-toggle="modal"
+                  data-bs-target="#loginModal"
+                  >Đăng nhập</a
+                >
+              </li>
+
+              <!-- Khi đã đăng nhập (ẩn mặc định) -->
+              <li
+                id="nav-user"
+                class="nav-item me-3 dropdown"
+                style="display: none"
+              >
+                <a
+                  class="nav-link dropdown-toggle fw-semibold"
+                  href="#"
+                  data-bs-toggle="dropdown"
+                  >Tài khoản</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="#">Kiểm tra tài khoản</a>
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a class="dropdown-item text-danger" href="#" id="logoutBtn"
+                      >Đăng xuất</a
+                    >
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item me-3">
+                <a
+                  href="#"
+                  data-bs-toggle="modal"
+                  data-bs-target="#contactModal"
+                  class="nav-link fw-semibold"
+                >
+                  Liên hệ
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link fw-semibold" href="#"
+                  ><i class="bi bi-cart3 me-1"></i> Giỏ hàng</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- 🌿 SECTION: ẢNH NỀN QUÀ TẶNG -->
+      <section
+        class="bg-cover d-flex align-items-center justify-content-center text-white"
+        style="
+          background-image: url('img/kmnen1.jpeg');
+          background-size: cover;
+          background-position: center;
+          min-height: 90vh;
+          margin-top: 149px;
+        "
+      ></section>
+    </header>
+    <!-- -->
+    <!-- -->
+    <!-- 🌸 SECTION: SẢN PHẨM KHUYẾN MÃI -->
+    <section class="promo-section py-5" style="background-color: #fffaf3">
+      <div class="container">
+        <div class="row align-items-center justify-content-center">
+          <!-- HÌNH SẢN PHẨM -->
+          <div class="col-lg-6 col-md-7 text-center position-relative">
+            <div class="position-relative d-inline-block">
+              <img
+                src="img/anhkm1.png"
+                alt="Nước tẩy trang sen Hậu Giang"
+                class="img-fluid"
+                style="max-height: 500px"
+              />
+            </div>
+          </div>
+
+          <!-- NỘI DUNG BÊN PHẢI -->
+          <div class="col-lg-5 col-md-6 text-md-start text-center mt-4 mt-md-0">
+            <h2
+              class="fw-bold mb-3"
+              style="
+                font-family: 'Playfair Display', serif;
+                color: #1c1c1c;
+                font-size: 2.2rem;
+              "
+            >
+              Nước tẩy trang sen<br />Hậu Giang 500ml
+            </h2>
+
+            <div class="mb-3">
+              <span
+                class="fw-bold"
+                style="font-size: 1.8rem; color: #2c1c0d; font-weight: 800"
+              >
+                309.000 đ
+              </span>
+              <span
+                class="text-muted text-decoration-line-through ms-2"
+                style="color: #bfa26b !important"
+              >
+                485.000 đ
+              </span>
+            </div>
+
+            <a
+              href="#"
+              class="btn btn-outline-dark px-4 py-2 fw-semibold rounded-3"
+              style="border-color: #cbb279; color: #2c1c0d"
+            >
+              MUA NGAY <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -->
+    <!-- -->
+    <!-- 🌿 SECTION: SẢN PHẨM KHUYẾN MÃI -->
+    <section class="py-5" style="background-color: #fffaf3">
+      <div class="container">
+        <div class="row align-items-center justify-content-center">
+          <!-- TEXT BÊN TRÁI -->
+          <div
+            class="ms-5 col-lg-5 col-md-6 text-md-start text-center mb-4 mb-md-0"
+          >
+            <h2
+              class="fw-bold mb-4"
+              style="
+                font-family: 'Playfair Display', serif;
+                color: #1c1c1c;
+                font-size: 2.5rem;
+                line-height: 1.3;
+              "
+            >
+              Nước tẩy trang sen<br />Hậu Giang 500ml
+            </h2>
+
+            <div class="mb-4">
+              <span
+                class="fw-bold"
+                style="font-size: 1.8rem; color: #2c1c0d; font-weight: 800"
+              >
+                309.000 đ
+              </span>
+              <span
+                class="text-muted text-decoration-line-through ms-2"
+                style="color: #bfa26b !important"
+              >
+                485.000 đ
+              </span>
+            </div>
+
+            <a
+              href="#"
+              class="btn btn-outline-dark px-4 py-2 fw-semibold rounded-3"
+              style="border-color: #cbb279; color: #2c1c0d"
+            >
+              MUA NGAY <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+          </div>
+
+          <!-- ẢNH BÊN PHẢI -->
+          <div class="col-lg-6 col-md-6 text-center">
+            <img
+              src="img/anhkm2.png"
+              alt="Nước tẩy trang sen Hậu Giang"
+              class="img-fluid"
+              style="max-height: 500px"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🌿 FOOTER COCOON -->
+    <footer class="footer-cocoon">
+      <div class="row g-0">
+        <!-- 🔸 Trái: ảnh nền -->
+        <div class="col-md-6 footer-left">
+          <img
+            src="img/footnote.jpg"
+            alt="Cocoon background"
+            class="img-fluid w-100 h-100 object-fit-cover"
+          />
+        </div>
+
+        <!-- 🔸 Phải: nội dung -->
+        <div class="col-md-6 footer-right p-5">
+          <!-- Đăng ký nhận tin -->
+          <div class="subscribe mb-5">
+            <h2 class="fw-bold mb-3">
+              Đăng ký để nhận thông tin khuyến mãi sớm nhất từ Cocoon
+            </h2>
+            <form class="d-flex border-bottom pb-2 mb-2">
+              <input
+                type="email"
+                class="form-control border-0 ps-0 shadow-none"
+                placeholder="Nhập địa chỉ email"
+              />
+              <button type="submit" class="btn text-dark fw-bold fs-5">
+                →
+              </button>
+            </form>
+            <small class="text-muted fst-italic">
+              Đăng ký để nhận thông tin liên lạc về các sản phẩm, dịch vụ, cửa
+              hàng, sự kiện và các vấn đề đáng quan tâm của Cocoon.
+            </small>
+          </div>
+
+          <!-- Liên kết -->
+          <div class="row">
+            <div class="col-6 mb-4">
+              <h6 class="fw-bold">Đặt hàng & Hỗ trợ</h6>
+              <ul class="list-unstyled small text-muted">
+                <li>Hướng dẫn mua hàng</li>
+                <li>Chính sách bán hàng</li>
+                <li>Điều khoản bảo mật</li>
+                <li>Điều kiện chung</li>
+                <li>Liên hệ chúng tôi</li>
+              </ul>
+            </div>
+
+            <div class="col-6 mb-4">
+              <h6 class="fw-bold">Mạng xã hội</h6>
+              <ul class="list-unstyled small text-muted">
+                <li>Facebook ↗</li>
+                <li>Instagram ↗</li>
+                <li>Youtube ↗</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 🌿 PHẦN BẢN QUYỀN -->
+          <div class="footer-bottom-dark position-relative mt-5">
+            <div class="container py-5">
+              <h6 class="fw-bold text-highlight mb-2">
+                WEBSITE THUỘC QUYỀN CÔNG TY CỔ PHẦN Y&B
+              </h6>
+              <p class="footer-text mb-3">
+                GCNĐKKD: 0315889698 | SỞ KẾ HOẠCH VÀ ĐẦU TƯ TP. HỒ CHÍ MINH CẤP
+                LẦN ĐẦU NGÀY 22/07/2019<br />
+                14D1, KHU PHỐ 4, ĐƯỜNG QUỐC LỘ 1A, PHƯỜNG TÂN THỚI HIỆP, TP. HỒ
+                CHÍ MINH, VIỆT NAM<br />
+                ĐIỆN THOẠI: 19009300 – EMAIL: WE@COCOONVIETNAM.COM
+              </p>
+
+              <h6 class="fw-bold text-highlight mb-2">
+                SẢN XUẤT VÀ CHỊU TRÁCH NHIỆM VỀ HÀNG HOÁ<br />
+                CÔNG TY TNHH NATURE STORY
+              </h6>
+              <p class="footer-text mb-3">
+                GCNĐKKD: 1101983767 | SỞ KẾ HOẠCH VÀ ĐẦU TƯ TỈNH LONG AN CẤP LẦN
+                ĐẦU NGÀY: 15/04/2021<br />
+                LÔ LF24A-LF25, ĐƯỜNG SỐ 2, KHU CÔNG NGHIỆP XUYÊN Á, XÃ ĐỨC LẬP,
+                TÂY NINH, VIỆT NAM<br />
+                ĐIỆN THOẠI: 19009300 – EMAIL: WE@COCOONVIETNAM.COM
+              </p>
+
+              <img
+                src="img/banquyen.png"
+                alt="Đã thông báo Bộ Công Thương"
+                style="width: 140px"
+                class="mb-3"
+              />
+
+              <p class="text-secondary small mb-3">
+                © 2025 Cocoon Vietnam. All rights reserved.
+              </p>
+
+              <!-- 🔹 Floating Contact Icons (Messenger, Instagram, Zalo/Phone) -->
+              <style>
+                .contact-icons {
+                  position: fixed;
+                  bottom: 20px; /* Khoảng cách từ đáy màn hình */
+                  right: 20px; /* Khoảng cách từ mép phải */
+                  z-index: 1050; /* Nằm trên các phần khác */
+                }
+
+                .contact-icons a {
+                  display: inline-flex;
+                  align-items: center;
+                  justify-content: center;
+                  width: 50px;
+                  height: 50px;
+                  background-color: #ffffff;
+                  border-radius: 50%;
+                  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+                  transition: all 0.3s ease;
+                }
+
+                .contact-icons a:hover {
+                  transform: scale(1.15);
+                }
+
+                /* Hiệu ứng đổi màu khi hover */
+                .contact-icons a:nth-child(1):hover {
+                  background-color: #0084ff; /* Messenger */
+                }
+
+                .contact-icons a:nth-child(2):hover {
+                  background-color: #e1306c; /* Instagram */
+                }
+
+                .contact-icons a:nth-child(3):hover {
+                  background-color: #25d366; /* Zalo/Phone */
+                }
+
+                .contact-icons img {
+                  width: 24px;
+                  height: 24px;
+                }
+              </style>
+
+              <div class="contact-icons d-flex flex-row gap-3">
+                <!-- Messenger -->
+                <a
+                  href="https://www.messenger.com/t/457637974331834/?messaging_source=source%3Apages%3Amessage_shortlink&source_id=1441792&recurring_notification=0"
+                  target="_blank"
+                >
+                  <img
+                    src="ICOn/facebook-messenger-brands-solid-full.svg"
+                    alt="Messenger"
+                  />
+                </a>
+
+                <!-- Instagram -->
+                <a
+                  href="https://www.instagram.com/cocoon.vietnam/?hl=pt-brT%C3%A1"
+                  target="_blank"
+                >
+                  <img
+                    src="ICOn/instagram-brands-solid-full (1).svg"
+                    alt="Instagram"
+                  />
+                </a>
+
+                <!-- Zalo / Phone -->
+                <a href="https://zalo.me/1351328921239799141" target="_blank">
+                  <img src="ICOn/phone-solid-full.svg" alt="Phone" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 🌿 CSS -->
+    <style>
+      .footer-cocoon {
+        width: 100%;
+        background-color: #fffaf3;
+        font-family: "Times New Roman", serif;
+      }
+
+      /* Ảnh bên trái */
+      .footer-left img {
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Nội dung bên phải */
+      .footer-right h2 {
+        font-family: "Times New Roman", serif;
+        color: #1c1c1c;
+        font-size: 2rem;
+      }
+
+      .footer-right input::placeholder,
+      .footer-right small {
+        color: #b19773;
+      }
+
+      .footer-right ul li {
+        margin-bottom: 6px;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+
+      .footer-right ul li:hover {
+        color: #b8860b;
+      }
+
+      /* 🌿 Phần bản quyền */
+      .footer-bottom-dark {
+        color: #dcd3b9;
+        position: relative;
+        border-top: 4px solid #cfae6d;
+      }
+
+      .text-highlight {
+        color: #d1a75c;
+        font-size: 1rem;
+        letter-spacing: 0.3px;
+      }
+
+      .footer-text {
+        color: #c8bca5;
+        font-size: 0.9rem;
+        line-height: 1.7;
+      }
+
+      .footer-bottom-dark .text-secondary {
+        color: #a59a83 !important;
+      }
+
+      /* Nút liên hệ */
+      .contact-btn {
+        position: absolute;
+        right: 60px;
+        bottom: 40px;
+        border-radius: 40px;
+        padding: 10px 24px;
+        font-size: 1rem;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+        transition: all 0.3s ease;
+      }
+
+      .contact-btn:hover {
+        background-color: #f2e4c3;
+        transform: translateY(-3px);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .contact-btn {
+          position: static;
+          display: inline-block;
+          margin-top: 20px;
+        }
+      }
+    </style>
+
+    <!---->
+    <div
+      class="position-fixed bottom-0 start-50 translate-middle-x p-3"
+      style="z-index: 1080"
+    >
+      <div
+        id="mainToast"
+        class="toast align-items-center text-bg-dark border-0"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div class="d-flex">
+          <div class="toast-body" id="mainToastBody">Đã thêm vào giỏ</div>
+          <button
+            type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+            aria-label="Close"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/script.js"></script>
+    <!-- 🌸 HỘP THOẠI SẢN PHẨM -->
+    <div
+      class="modal fade"
+      id="productModal"
+      tabindex="-1"
+      aria-labelledby="productModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content" style="background-color: #fffef5">
+          <div class="modal-header border-0">
+            <h5 class="modal-title fw-bold" id="productModalLabel">
+              Danh mục sản phẩm
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Đóng"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-md-3 mb-4">
+                  <div
+                    class="p-3 rounded-3 shadow-sm text-center"
+                    style="background-color: #fff0c9"
+                  >
+                    <h6 class="fw-bold text-uppercase text-start mb-2">Mới</h6>
+                    <img
+                      src="img/anhkm1.png"
+                      alt="Sản phẩm mới"
+                      class="img-fluid rounded-3 mb-3"
+                    />
+                    <p class="fw-semibold mb-1">Sản phẩm mới</p>
+                    <a href="#" class="text-decoration-none fw-bold"
+                      >→ Xem chi tiết</a
+                    >
+                  </div>
+
+                  <div class="mt-3">
+                    <button
+                      class="btn w-100 mb-2 text-primary fw-bold"
+                      style="background-color: #cff7f6"
+                    >
+                      Bán chạy 🔥
+                    </button>
+                    <button
+                      class="btn w-100 text-primary fw-bold"
+                      style="background-color: #e5fbfc"
+                    >
+                      Ưu đãi 💎
+                    </button>
+                  </div>
+                </div>
+
+                <div class="col-md-9">
+                  <div class="row">
+                    <!-- 🔸 Cột 1 -->
+                    <div class="col-md-3">
+                      <h6 class="fw-bold text-uppercase">Sản phẩm mới</h6>
+                      <ul class="list-unstyled">
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Nước tẩy trang Hậu Giang</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Gel tắm đường thốt An Giang</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Nước dưỡng da đầu bồ kết</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- 🔸 Cột 2 -->
+                    <div class="col-md-3">
+                      <h6 class="fw-bold text-uppercase">Chăm sóc da</h6>
+                      <ul class="list-unstyled">
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Chống nắng</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Tẩy trang</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Sữa rửa mặt</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Tẩy tế bào chết</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link">Mặt nạ</a>
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Nước cân bằng</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Tinh chất</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Kem dưỡng</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Xịt khoáng</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- 🔸 Cột 3 -->
+                    <div class="col-md-3">
+                      <h6 class="fw-bold text-uppercase">Tắm và Dưỡng thể</h6>
+                      <ul class="list-unstyled">
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Tẩy da chết cơ thể</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link">Sữa tắm</a>
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Dưỡng thể</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Tẩy tế bào chết</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- 🔸 Cột 4 -->
+                    <div class="col-md-3">
+                      <h6 class="fw-bold text-uppercase">Chăm sóc tóc</h6>
+                      <ul class="list-unstyled">
+                        <li>
+                          <a href="sanpham.html" class="footer-link">Dầu gội</a>
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link">Kem ủ</a>
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link">Dầu xả</a>
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Nước dưỡng tóc</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Tinh chất dưỡng tóc</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 🌿 CSS -->
+                <style>
+                  .footer-link {
+                    color: #181818;
+                    text-decoration: none;
+                    transition: color 0.3s ease;
+                  }
+                  .footer-link:hover {
+                    color: #d2b673;
+                    text-decoration: underline;
+                  }
+                </style>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal-footer border-0 d-flex justify-content-between align-items-center"
+          >
+            <p class="mb-0 text-muted small">
+              © 2025 Cocoon Vietnam – Sản phẩm vì sức khỏe & sắc đẹp thuần chay.
+            </p>
+            <button
+              type="button"
+              class="btn btn-outline-dark"
+              data-bs-dismiss="modal"
+            >
+              Đóng
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 🧩 Bootstrap JS -->
+    <!---->
+
+    <style>
+      /* Giới hạn chiều rộng modal giỏ hàng */
+      #cartModal .modal-dialog {
+        max-width: 700px; /* vừa phải, gọn trên cả PC và laptop */
+      }
+
+      #cartModal .modal-content {
+        background-color: #fffdf6;
+        border-radius: 12px;
+        padding: 10px;
+      }
+
+      /* Mỗi item trong giỏ */
+      .cart-item-modal {
+        border-bottom: 1px solid #eee4c7;
+        padding: 10px 0;
+      }
+
+      .cart-item-modal img {
+        width: 55px;
+        height: 55px;
+        object-fit: contain;
+        border-radius: 8px;
+        background-color: #faf6ef;
+        margin-right: 15px;
+      }
+
+      .cart-item-modal .name {
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      .cart-item-modal .price {
+        color: #8b6d3b;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .cart-item-modal .btn-remove {
+        color: #dc3545;
+        background: none;
+        border: none;
+      }
+
+      .cart-item-modal .btn-remove:hover {
+        color: #ff0000;
+      }
+
+      /* Nút thanh toán */
+      #btnThanhToan {
+        background-color: #8b6d3b;
+        border: none;
+      }
+
+      #btnThanhToan:hover {
+        background-color: #a37b4b;
+      }
+    </style>
+
+    <!-- 🌸 HỘP THOẠI SẢN PHẨM -->
+    <div
+      class="modal fade"
+      id="productModal"
+      tabindex="-1"
+      aria-labelledby="productModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content" style="background-color: #fffef5">
+          <div class="modal-header border-0">
+            <h5 class="modal-title fw-bold" id="productModalLabel">
+              Danh mục sản phẩm
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Đóng"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-md-3 mb-4">
+                  <div
+                    class="p-3 rounded-3 shadow-sm text-center"
+                    style="background-color: #fff0c9"
+                  >
+                    <h6 class="fw-bold text-uppercase text-start mb-2">Mới</h6>
+                    <img
+                      src="img/anhkm1.png"
+                      alt="Sản phẩm mới"
+                      class="img-fluid rounded-3 mb-3"
+                    />
+                    <p class="fw-semibold mb-1">
+                      Sữa chua ăn mix mật ong ngũ cốc
+                    </p>
+                    <a href="#" class="text-decoration-none fw-bold"
+                      >→ Xem chi tiết</a
+                    >
+                  </div>
+
+                  <div class="mt-3">
+                    <button
+                      class="btn w-100 mb-2 text-primary fw-bold"
+                      style="background-color: #cff7f6"
+                    >
+                      Bán chạy 🔥
+                    </button>
+                    <button
+                      class="btn w-100 text-primary fw-bold"
+                      style="background-color: #e5fbfc"
+                    >
+                      Ưu đãi 💎
+                    </button>
+                  </div>
+                </div>
+
+                <div class="col-md-9">
+                  <div class="row">
+                    <!-- 🔸 Cột 2 -->
+                    <div class="col-md-3 ms-5">
+                      <h6 class="fw-bold text-uppercase">Chăm sóc da</h6>
+                      <ul class="list-unstyled">
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Chống nắng</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Tẩy trang</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Sữa rửa mặt</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Tẩy tế bào chết</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link">Mặt nạ</a>
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Nước cân bằng</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Tinh chất</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Kem dưỡng</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Xịt khoáng</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- 🔸 Cột 3 -->
+                    <div class="col-md-3">
+                      <h6 class="fw-bold text-uppercase">Tắm và Dưỡng thể</h6>
+                      <ul class="list-unstyled">
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Tẩy da chết cơ thể</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link">Sữa tắm</a>
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Dưỡng thể</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Tẩy tế bào chết</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- 🔸 Cột 4 -->
+                    <div class="col-md-3">
+                      <h6 class="fw-bold text-uppercase">Chăm sóc tóc</h6>
+                      <ul class="list-unstyled">
+                        <li>
+                          <a href="sanpham.html" class="footer-link">Dầu gội</a>
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link">Kem ủ</a>
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link">Dầu xả</a>
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Nước dưỡng tóc</a
+                          >
+                        </li>
+                        <li>
+                          <a href="sanpham.html" class="footer-link"
+                            >Tinh chất dưỡng tóc</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 🌿 CSS -->
+                <style>
+                  .footer-link {
+                    color: #181818;
+                    text-decoration: none;
+                    transition: color 0.3s ease;
+                  }
+                  .footer-link:hover {
+                    color: #d2b673;
+                    text-decoration: underline;
+                  }
+                </style>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal-footer border-0 d-flex justify-content-between align-items-center"
+          >
+            <p class="mb-0 text-muted small">
+              © 2025 Cocoon Vietnam – Sản phẩm vì sức khỏe & sắc đẹp thuần chay.
+            </p>
+            <button
+              type="button"
+              class="btn btn-outline-dark"
+              data-bs-dismiss="modal"
+            >
+              Đóng
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 🧩 Bootstrap JS -->
+    <!-- 🛍️ MODAL GIỎ HÀNG -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-md modal-dialog-centered">
+        <div
+          class="modal-content"
+          style="background-color: #fffdf6; border-radius: 12px"
+        >
+          <div class="modal-header border-0">
+            <h5 class="modal-title fw-bold">
+              <i class="bi bi-cart3 me-2"></i>Giỏ hàng của bạn
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Đóng"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <div id="cartListModal"></div>
+          </div>
+
+          <div
+            class="modal-footer border-0 d-flex justify-content-between align-items-center"
+          >
+            <h6 class="fw-bold mb-0">
+              Tổng cộng: <span id="cartTotalModal">0</span> đ
+            </h6>
+            <button class="btn btn-dark fw-bold px-4" id="btnThanhToan">
+              Thanh toán
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🧩 Bootstrap Bundle JS (đặt cuối cùng) -->
+    <script>
+      // ===== Helpers lưu/đọc giỏ =====
+      function getCart() {
+        try {
+          return JSON.parse(localStorage.getItem("cart")) || [];
+        } catch {
+          return [];
+        }
+      }
+      function saveCart(cart) {
+        localStorage.setItem("cart", JSON.stringify(cart));
+      }
+
+      // ===== Thêm vào giỏ =====
+      function addToCart({ name, price, image }) {
+        const cart = getCart();
+        const existing = cart.find((i) => i.name === name);
+        if (existing) existing.quantity += 1;
+        else cart.push({ name, price, image, quantity: 1 });
+        saveCart(cart);
+      }
+
+      // ===== Render modal giỏ =====
+      function loadCartModal() {
+        const cart = getCart();
+        const list = document.getElementById("cartListModal");
+        const totalEl = document.getElementById("cartTotalModal");
+        let total = 0;
+
+        if (!list || !totalEl) return;
+
+        if (cart.length === 0) {
+          list.innerHTML = `
+        <div class="text-center py-4 text-muted">
+          <i class="bi bi-bag-x fs-2 mb-2"></i>
+          <p>Giỏ hàng trống. Hãy thêm sản phẩm nhé!</p>
+        </div>`;
+          totalEl.textContent = "0";
+          return;
+        }
+
+        list.innerHTML = cart
+          .map((item, idx) => {
+            const sub = item.price * item.quantity;
+            total += sub;
+            return `
+        <div class="cart-item-modal d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center">
+            <img src="${item.image}" alt="${item.name}">
+            <div>
+              <div class="name">${item.name}</div>
+              <div class="text-muted small">${item.price.toLocaleString()} đ</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-center">
+            <input type="number" min="1" value="${item.quantity}"
+              class="form-control form-control-sm w-50 me-3 text-center"
+              data-idx="${idx}" data-role="qty">
+            <div class="price me-3">${sub.toLocaleString()} đ</div>
+            <button class="btn-remove" data-idx="${idx}" data-role="remove">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </div>`;
+          })
+          .join("");
+
+        totalEl.textContent = total.toLocaleString();
+      }
+
+      // ===== Event delegation: chỉ gắn 1 lần cho toàn trang =====
+      document.addEventListener("click", (e) => {
+        // Bấm nút thêm giỏ
+        const addBtn = e.target.closest(".cart-btn");
+        if (addBtn) {
+          const card = addBtn.closest(".card");
+          const name =
+            card.querySelector(".fw-semibold")?.textContent.trim() ||
+            "Sản phẩm";
+          const price =
+            parseInt(
+              (card.querySelector(".fw-bold")?.textContent || "").replace(
+                /[^\d]/g,
+                ""
+              )
+            ) || 0;
+          const image = card.querySelector("img")?.src || "";
+
+          addToCart({ name, price, image });
+          loadCartModal();
+
+          // Toast (nếu có)
+          const toastEl = document.getElementById("mainToast");
+          if (toastEl && window.bootstrap) {
+            document.getElementById(
+              "mainToastBody"
+            ).innerText = `${name} đã thêm vào giỏ hàng!`;
+            new bootstrap.Toast(toastEl).show();
+          }
+
+          // (Tùy chọn) mở modal ngay
+          const modalEl = document.getElementById("cartModal");
+          if (modalEl && window.bootstrap) new bootstrap.Modal(modalEl).show();
+        }
+
+        // Mở modal khi bấm icon giỏ
+        const cartLink =
+          e.target.closest("a")?.querySelector(".bi-cart3") ||
+          (e.target.closest(".bi-cart3") ? e.target : null);
+        if (cartLink) {
+          e.preventDefault();
+          loadCartModal();
+          const modalEl = document.getElementById("cartModal");
+          if (modalEl && window.bootstrap) new bootstrap.Modal(modalEl).show();
+        }
+
+        // Xóa item
+        if (e.target.closest("[data-role='remove']")) {
+          const idx = +e.target.closest("[data-role='remove']").dataset.idx;
+          const cart = getCart();
+          cart.splice(idx, 1);
+          saveCart(cart);
+          loadCartModal();
+        }
+      });
+
+      // Đổi số lượng
+      document.addEventListener("change", (e) => {
+        if (e.target.matches("[data-role='qty']")) {
+          const idx = +e.target.dataset.idx;
+          let qty = parseInt(e.target.value) || 1;
+          if (qty < 1) qty = 1;
+          const cart = getCart();
+          if (cart[idx]) {
+            cart[idx].quantity = qty;
+            saveCart(cart);
+            loadCartModal();
+          }
+        }
+      });
+
+      // Thanh toán (giả lập)
+      // 💳 Thanh toán
+      document.getElementById("btnThanhToan").addEventListener("click", () => {
+        window.location.href = "thanhtoan.html";
+      });
+    </script>
+
+    <!-- Modal -->
+    <div
+      class="modal fade custom-blur-modal"
+      id="contactModal"
+      tabindex="-1"
+      aria-labelledby="contactModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div
+          class="modal-content border-0 shadow-lg"
+          style="border-radius: 16px; background-color: #fffaf2"
+        >
+          <!-- Header -->
+          <div class="modal-header border-0 pb-0">
+            <h4
+              class="modal-title fw-bold"
+              id="contactModalLabel"
+              style="font-family: 'Playfair Display', serif"
+            >
+              Liên hệ với Cocoon
+            </h4>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <!-- Body -->
+          <div class="modal-body px-4 pt-3 pb-4">
+            <form id="contactForm">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <label class="form-label text-secondary small mb-1"
+                    >Nhập tên của bạn*</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control input-style"
+                    placeholder="Họ và Tên"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label text-secondary small mb-1"
+                    >Nhập số điện thoại*</label
+                  >
+                  <input
+                    type="tel"
+                    class="form-control input-style"
+                    placeholder="VD: 0901234567"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <label class="form-label text-secondary small mb-1"
+                  >Nhập địa chỉ email*</label
+                >
+                <input
+                  type="email"
+                  class="form-control input-style"
+                  placeholder="VD: example@gmail.com"
+                  required
+                />
+              </div>
+
+              <div class="mt-4">
+                <label class="form-label text-secondary small mb-1"
+                  >Nhập câu hỏi của bạn ở đây:*</label
+                >
+                <textarea
+                  class="form-control input-style"
+                  rows="4"
+                  placeholder="Chúng tôi luôn sẵn lòng lắng nghe bạn..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="d-flex flex-column flex-md-row gap-3 mt-5">
+                <button
+                  type="submit"
+                  class="btn btn-dark flex-fill py-3 fw-bold rounded-3"
+                >
+                  GỬI COCOON
+                </button>
+                <a
+                  href="tel:19001234"
+                  class="btn flex-fill py-3 fw-bold rounded-3 border border-dark bg-transparent text-dark"
+                >
+                  <i class="bi bi-telephone me-2"></i> GỌI CHO COCOON
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- CSS tùy chỉnh -->
+    <style>
+      /* 🌿 Làm nền phía sau mờ sáng tự nhiên */
+      .modal-backdrop.show {
+        opacity: 1 !important;
+        background-color: rgba(255, 255, 255, 0.45) !important;
+        backdrop-filter: blur(6px);
+      }
+
+      /* 🌿 Hiệu ứng mở modal */
+      .modal-content {
+        animation: fadeIn 0.35s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from {
+          transform: translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* 🌿 Input tinh tế */
+      .input-style {
+        border: none;
+        border-bottom: 1.5px solid #c8b07d;
+        border-radius: 0;
+        background-color: transparent;
+        box-shadow: none;
+        transition: border-color 0.3s;
+      }
+      .input-style:focus {
+        border-color: #8b6d3b;
+        outline: none;
+      }
+
+      /* 🌿 Nút */
+      .btn-dark {
+        background-color: #1c1c1c;
+        border: none;
+        transition: all 0.3s ease;
+      }
+      .btn-dark:hover {
+        background-color: #8b6d3b;
+        transform: translateY(-2px);
+      }
+      .btn-outline-dark:hover {
+        background-color: #8b6d3b;
+        color: #fff;
+      }
+    </style>
+
+    <!-- 🌿 Script xử lý gửi form -->
+    <script>
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Hiện thông báo cảm ơn
+          alert("🌿 Cảm ơn bạn! Cocoon đã nhận được liên hệ của bạn.");
+
+          // Đóng modal
+          const modal = bootstrap.Modal.getInstance(
+            document.getElementById("contactModal")
+          );
+          modal.hide();
+
+          // Reset form
+          this.reset();
+
+          // Sau 1 giây chuyển về trang chủ
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 1000);
+        });
+    </script>
+    <!-- 🧩 Bootstrap Bundle JS (đặt cuối cùng) -->
+    <!-- 🌸 MODAL ĐĂNG NHẬP -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div
+          class="modal-content"
+          style="border-radius: 16px; background: #fffaf3"
+        >
+          <div class="modal-header border-0">
+            <h5 class="modal-title fw-bold text-brown">Đăng nhập tài khoản</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Đóng"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <form id="loginForm">
+              <div class="mb-3">
+                <label for="email" class="form-label fw-semibold">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  placeholder="Nhập email của bạn"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label fw-semibold"
+                  >Mật khẩu</label
+                >
+                <input
+                  type="password"
+                  class="form-control"
+                  id="password"
+                  placeholder="Nhập mật khẩu"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-dark w-100 fw-semibold">
+                Đăng nhập
+              </button>
+            </form>
+
+            <p class="mt-3 text-center small">
+              Chưa có tài khoản?
+              <a href="#" id="registerLink" class="fw-semibold text-brown"
+                >Đăng ký ngay</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🌸 MODAL ĐĂNG KÝ -->
+    <!-- 🌿 MODAL ĐĂNG KÝ -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div
+          class="modal-content border-0 shadow-lg"
+          style="border-radius: 16px; background-color: #fffaf3"
+        >
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold" style="color: #1a1a1a">
+              Đăng ký tài khoản
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Đóng"
+            ></button>
+          </div>
+
+          <div class="modal-body pt-2 px-4 pb-4">
+            <h4
+              class="fw-bold mb-4"
+              style="font-family: 'Playfair Display', serif; color: #1a1a1a"
+            >
+              Tạo tài khoản mới
+            </h4>
+
+            <form id="registerForm">
+              <div class="mb-3">
+                <label class="form-label small text-muted mb-1"
+                  >Họ và tên</label
+                >
+                <input
+                  type="text"
+                  class="form-control input-style"
+                  placeholder="Nhập họ và tên"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small text-muted mb-1">Email</label>
+                <input
+                  type="email"
+                  id="regEmail"
+                  class="form-control input-style"
+                  placeholder="Nhập email của bạn"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small text-muted mb-1">Mật khẩu</label>
+                <input
+                  type="password"
+                  id="regPassword"
+                  class="form-control input-style"
+                  placeholder="Tạo mật khẩu"
+                  required
+                />
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label small text-muted mb-1"
+                  >Xác nhận mật khẩu</label
+                >
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  class="form-control input-style"
+                  placeholder="Nhập lại mật khẩu"
+                  required
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-dark w-100 fw-semibold py-2 mb-3"
+                style="border-radius: 6px"
+              >
+                Đăng ký
+              </button>
+
+              <p class="text-center small mb-0">
+                Đã có tài khoản?
+                <a
+                  href="#"
+                  id="backToLogin"
+                  class="fw-semibold text-brown text-decoration-none"
+                  >Đăng nhập</a
+                >
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🌿 CSS cho giao diện đăng ký -->
+    <style>
+      .input-style {
+        border: none;
+        border-bottom: 1.5px solid #c8b07d;
+        border-radius: 0;
+        background-color: transparent;
+        box-shadow: none;
+        transition: border-color 0.3s;
+      }
+      .input-style:focus {
+        border-color: #8b6d3b;
+        outline: none;
+      }
+      .text-brown {
+        color: #8b6d3b !important;
+      }
+      .modal-backdrop.show {
+        background-color: rgba(255, 255, 255, 0.4) !important;
+        backdrop-filter: blur(6px);
+        opacity: 1 !important;
+      }
+    </style>
+
+    <!-- ✅ Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ✅ SCRIPT ĐĂNG NHẬP & ĐĂNG KÝ -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+        const loginModalEl = document.getElementById("loginModal");
+        const registerModalEl = document.getElementById("registerModal");
+        const registerLink = document.getElementById("registerLink");
+        const navLogin = document.getElementById("nav-login");
+        const navUser = document.getElementById("nav-user");
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        // 🟢 Cập nhật giao diện theo trạng thái đăng nhập
+        function updateNavbar() {
+          const loggedIn = localStorage.getItem("loggedIn") === "true";
+          if (navLogin && navUser) {
+            navLogin.style.display = loggedIn ? "none" : "block";
+            navUser.style.display = loggedIn ? "block" : "none";
+          }
+        }
+        updateNavbar();
+
+        // 🟡 Khi người dùng đăng nhập
+        loginForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          localStorage.setItem("loggedIn", "true");
+
+          // Đóng modal đăng nhập
+          const modal = bootstrap.Modal.getInstance(loginModalEl);
+          if (modal) modal.hide();
+          document
+            .querySelectorAll(".modal-backdrop")
+            .forEach((el) => el.remove());
+          document.body.classList.remove("modal-open");
+
+          updateNavbar();
+        });
+
+        // 🔵 Khi nhấn “Đăng ký ngay”
+        registerLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          const loginModal = bootstrap.Modal.getInstance(loginModalEl);
+          if (loginModal) loginModal.hide();
+          new bootstrap.Modal(registerModalEl).show();
+        });
+
+        // 🟣 Xử lý form đăng ký
+        registerForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const pass = document.getElementById("regPassword").value;
+          const confirm = document.getElementById("confirmPassword").value;
+
+          if (pass !== confirm) {
+            alert("Mật khẩu không trùng khớp!");
+            return;
+          }
+
+          // Đóng modal đăng ký
+          const modal = bootstrap.Modal.getInstance(registerModalEl);
+          if (modal) modal.hide();
+          alert("🎉 Đăng ký thành công! Hãy đăng nhập.");
+
+          // Tự mở lại modal đăng nhập
+          setTimeout(() => new bootstrap.Modal(loginModalEl).show(), 500);
+        });
+
+        // 🔴 Đăng xuất
+        if (logoutBtn) {
+          logoutBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            localStorage.removeItem("loggedIn");
+            updateNavbar();
+          });
+        }
+      });
+    </script>
+
+    <style>
+      .modal-backdrop.show {
+        background-color: rgba(255, 255, 255, 0.4) !important;
+        backdrop-filter: blur(6px);
+        opacity: 1 !important;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
